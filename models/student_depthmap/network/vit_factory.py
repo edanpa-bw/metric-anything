@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from pathlib import Path
 from types import MethodType
 from typing import Dict, List, Literal
 
@@ -44,8 +45,9 @@ def create_vit(preset: ViTPreset) -> nn.Module:
     img_size = (config.img_size, config.img_size)
 
     if preset.startswith("dinov3"):
+        hub_repo = Path(__file__).resolve().parent
         model = torch.hub.load(
-            "network",
+            str(hub_repo),
             "dinov3_vith16plus",
             source="local",
             pretrained=False,
